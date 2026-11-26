@@ -74,6 +74,8 @@ What the project does,in one sentence: it watches a list of websites and alerts 
 any one of them goes down or comes back.I have planned to give 3 monitors to one user (Refer to the latest claude chat)
 
 24.11.26 : 
-Understand how you wrote the code for this program till this point 
+Understand how you wrote the code for this program till this point \/
 Understand how the data flows in this program till this point 
+
+The previous_state comparison is the core idea of an uptime monitor, and it works.
 '''
