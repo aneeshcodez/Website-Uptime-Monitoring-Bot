@@ -22,40 +22,64 @@ def check_website(url):
 
         if 200 <= current_status_code < 400 :
             website_status = "UP"
-            if website_status != url_status_dict[url]:
-                print(f"Alert! Status changed from {url_status_dict[url]} to {website_status}")
-                url_status_dict[url] = website_status
+            if url in url_status_dict:
+                if website_status != url_status_dict[url]:
+                    print(f"Alert! Status changed for {url} from {url_status_dict[url]} to {website_status}")
+                    url_status_dict[url] = website_status
 
-            return f" {url} - {website_status} - {current_status_code} - {time_elapsed.total_seconds() * 1000:.2f} ms "
+                return f" {url} - {website_status} - {current_status_code} - {time_elapsed.total_seconds() * 1000:.2f} ms "
+            else:
+                url_status_dict[url] = website_status
+                return f" {url} - {website_status} - {current_status_code} - {time_elapsed.total_seconds() * 1000:.2f} ms "
         else:
             website_status = "DOWN"
-            if website_status != url_status_dict[url]:
-                print(f"Alert! Status changed from {url_status_dict[url]} to {website_status}")
-                url_status_dict[url] = website_status
+            if url in url_status_dict:
+                if website_status != url_status_dict[url]:
+                    print(f"Alert! Status changed for {url} from {url_status_dict[url]} to {website_status}")
+                    url_status_dict[url] = website_status
 
-            return f" {url} - {website_status} - {current_status_code} - {time_elapsed.total_seconds() * 1000:.2f} ms "
+                return f" {url} - {website_status} - {current_status_code} - {time_elapsed.total_seconds() * 1000:.2f} ms "
+            else:
+                url_status_dict[url] = website_status
+                return f" {url} - {website_status} - {current_status_code} - {time_elapsed.total_seconds() * 1000:.2f} ms "
+
 
 
     except ConnectionError:
         website_status = "DOWN"
-        if website_status != url_status_dict[url]:
-            print(f"Alert! Status changed from {url_status_dict[url]} to {website_status}")
+        if url in url_status_dict:
+            if website_status != url_status_dict[url]:
+                print(f"Alert! {url} status changed from {url_status_dict[url]} to {website_status}")
+                url_status_dict[url] = website_status
+
+            return f"{url} - DOWN (Connection Error)"
+        else:
             url_status_dict[url] = website_status
-        return "DOWN (Connection Error)"
+            return f"{url} - DOWN (Connection Error)"
 
     except Timeout:
         website_status = "DOWN"
-        if website_status != url_status_dict[url]:
-            print(f"Alert! Status changed from {url_status_dict[url]} to {website_status}")
-            url_status_dict[url] = website_status
-        return "DOWN (Request Timed Out)"
+        if url in url_status_dict:
+            if website_status != url_status_dict[url]:
+                print(f"Alert! {url} status changed from {url_status_dict[url]} to {website_status}")
+                url_status_dict[url] = website_status
 
-    except RequestException as e :
-        website_status = "DOWN"
-        if website_status != url_status_dict[url]:
-            print(f"Alert! Status changed from {url_status_dict[url]} to {website_status}")
+            return f"{url} - DOWN (Request Timed Out)"
+        else:
             url_status_dict[url] = website_status
-        return f"DOWN (Error: {e})"
+            return f"{url} - DOWN (Request Timed Out)"
+
+    except RequestException as e:
+        website_status = "DOWN"
+        if url in url_status_dict:
+            if website_status != url_status_dict[url]:
+                print(f"Alert! {url} status changed from {url_status_dict[url]} to {website_status}")
+                url_status_dict[url] = website_status
+
+            return f"{url} - DOWN (Error: {e})"
+        else:
+            url_status_dict[url] = website_status
+            return f"{url} - DOWN (Error: {e})"
 
 
 # Example Usage
