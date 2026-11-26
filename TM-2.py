@@ -83,12 +83,16 @@ def check_website(url):
 
 
 # Example Usage
-while True:
-    print("Local Server:", check_website("http://localhost:8000"))
-    time.sleep(10)
-#print("other-site:", check_website("https://kraftnest.netlify.app/"))
-#print("invalid-site:", check_website("thisisnotarealsite12345.com"))
+sites = [
+    "http://localhost:8000",
+    "http://localhost:8001",
+    "https://example.com"
+]
 
+while True:
+    for site in sites:
+        print(check_website(site))
+    time.sleep(10)
 '''
 A function should do only one Task 
 check_website() function -> Alerts if website changes from down or up . It takes single URL 
