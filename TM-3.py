@@ -6,29 +6,34 @@ import time
 
 class Website:
 
-    def __init__(self,url,current_status,failure_count):
+    def __init__(self,url):
         self.url = url
-        self.current_status = current_status
-        self.failure_count = failure_count
+        self.current_status = "UP"
+        self.failure_count = 0
 
-site_1 = Website("http://localhost:8000","UP",0)
-site_2 = Website("http://localhost:8001","UP",0)
-site_3 = Website("https://example.com","UP",0)
+    # Goal of this function : site's information gets updated, and an alert fires if the rules say so.
+    def site_updation_alert(self,website_status):
+        if website_status == "UP":
+            # Resetting the counter when a website successfully responds.
+            self.failure_count = 0
+            if self.current_status != website_status:
+                make_alert(self,website_status)
+            self.current_status = "UP"
 
-# Dictionary to store URLs and its respective status
-url_status_dict = {}
+        else :
+            self.failure_count += 1
+            if self.failure_count == 3:
+                make_alert(self,website_status)
+                self.current_status = "DOWN"
 
-# Dictionary to store failure counts of a particular URL
-url_failure_count = {}
 
+def check_website(self):
 
-def check_website(url):
-
-    if not url.startswith(("http://","https://")):
-        url = "https://" + url
+    if not self.url.startswith(("http://","https://")):
+        self.url = "https://" + self.url
 
     try :
-        req_response = requests.head(url,timeout=5,allow_redirects=True)
+        req_response = requests.head(self.url,timeout=5,allow_redirects=True)
 
         # To get the response time of a website
         time_elapsed = req_response.elapsed
@@ -36,55 +41,41 @@ def check_website(url):
 
         if 200 <= current_status_code < 400 :
             website_status = "UP"
-            # Resetting the counter when a website successfully responds.
-            url_failure_count[url] = 0
-            make_alert(url,website_status)
-            return f" {url} - {website_status} - {current_status_code} - {time_elapsed.total_seconds() * 1000:.2f} ms "
+            self.site_updation_alert(website_status)
+            return f" {self.url} - {website_status} - {current_status_code} - {time_elapsed.total_seconds() * 1000:.2f} ms "
 
         else:
             website_status = "DOWN"
-            maintain_counter(url, website_status)
-            return f" {url} - {website_status} - {current_status_code} - {time_elapsed.total_seconds() * 1000:.2f} ms "
+            self.site_updation_alert(website_status)
+            return f" {self.url} - {website_status} - {current_status_code} - {time_elapsed.total_seconds() * 1000:.2f} ms "
 
 
 
     except ConnectionError:
         website_status = "DOWN"
-        maintain_counter(url,website_status)
-        return f"{url} - DOWN (Connection Error)"
+        self.site_updation_alert(website_status)
+        return f"{self.url} - DOWN (Connection Error)"
 
     except Timeout:
         website_status = "DOWN"
-        maintain_counter(url, website_status)
-        return f"{url} - DOWN (Request Timed Out)"
+        self.site_updation_alert(website_status)
+        return f"{self.url} - DOWN (Request Timed Out)"
 
     except RequestException as e:
         website_status = "DOWN"
-        maintain_counter(url, website_status)
-        return f"{url} - DOWN (Error: {e})"
-
-# Goal of this function : Check whether the URL exists in the dictionary And Update a website's status and print an alert if its status changes.
-def make_alert(url,website_status):
-    if url in url_status_dict:
-        if website_status != url_status_dict[url]:
-            print(f"Alert! Status changed for {url} from {url_status_dict[url]} to {website_status}")
-            url_status_dict[url] = website_status
-
-    else:
-        url_status_dict[url] = website_status
+        self.site_updation_alert(website_status)
+        return f"{self.url} - DOWN (Error: {e})"
 
 
-def maintain_counter(url,website_status):
-    if url in url_failure_count:
-        url_failure_count[url] += 1
-        if url_failure_count[url] >= 3 :
-            make_alert(url,website_status)
-
-    else:
-        url_failure_count[url] = 1
+def make_alert(self,website_status):
+    print(f"Alert! Status changed for {self.url} from {self.current_status} to {website_status}")
 
 
 # Example Usage
+site_1 = Website("http://localhost:8000")
+site_2 = Website("http://localhost:8001")
+site_3 = Website("https://example.com")
+
 sites = [site_1,site_2,site_3]
 
 while True:
