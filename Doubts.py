@@ -1,19 +1,12 @@
-class Employee:
-    # Constructor
-    def __init__(self,first,last,pay):
-        # Instance variables
-        self.first = first
-        self.last = last
-        self.pay = pay
-        self.email = first + '.' + last + '@' + "gmail.com"
+import json
 
-    # Method
-    def emp_full_name(self):
-        return self.first + " " + self.last
+# To Read the JSON File
+def read_json():
+    with open("sites.json","r",encoding="utf-8") as file:
+        sites_data = json.load(file)
+        # Pretty Print
+        # print(json.dumps(sites_data, indent=4))
+        print(sites_data["sites"])
+        print(sites_data["interval"])
 
-
-emp_1 = Employee("Lucy",500)
-emp_2 = Employee("Luky","Eoritz",600)
-
-print(emp_1)
-print(emp_2)
+read_json()

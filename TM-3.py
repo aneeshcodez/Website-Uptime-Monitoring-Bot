@@ -1,8 +1,8 @@
 import requests
-
 from requests.exceptions import ConnectionError,RequestException,Timeout
-
 import time
+import json
+import sys
 
 class Website:
 
@@ -71,14 +71,41 @@ def make_alert(self,website_status):
     print(f"Alert! Status changed for {self.url} from {self.current_status} to {website_status}")
 
 
-# Example Usage
-site_1 = Website("http://localhost:8000")
-site_2 = Website("http://localhost:8001")
-site_3 = Website("https://example.com")
+# To Read the JSON File
+def read_json():
+    try:
+        with open("sites.json","r",encoding="utf-8") as file:
+            sites_data = json.load(file)
+            if isinstance(sites_data["sites"],list):
+                return sites_data
+            else:
+                sys.exit("Error:The list of sites are not as List ")
+    except FileNotFoundError:
+        sys.exit("Error:The file was not found")
+    except json.JSONDecodeError as e:
+        sys.exit(f"Error:{e}")
 
-sites = [site_1,site_2,site_3]
+
+
+# Building Website objects from the JSON file
+def build_website_objs(sites_data):
+    sites = []
+    for site_URL in sites_data["sites"]:
+        website_obj = Website(site_URL)
+        sites.append(website_obj)
+    if sites:
+        return sites
+    else:
+        sys.exit("Error:No Sites to Monitor")
+
+
+sites_data = read_json()
+sites = build_website_objs(sites_data)
+interval = sites_data["interval"]
+
+
 
 while True:
     for site in sites:
         print(check_website(site))
-    time.sleep(10)
+    time.sleep(interval)
