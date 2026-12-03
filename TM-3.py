@@ -74,7 +74,7 @@ def make_alert(self,website_status):
 # To Read the JSON File
 def read_json():
     try:
-        with open("sites.json","r",encoding="utf-8") as file:
+        with open("sites.json", "r", encoding="utf-8") as file:
             sites_data = json.load(file)
             if isinstance(sites_data["sites"],list):
                 return sites_data
