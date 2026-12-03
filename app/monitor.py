@@ -1,0 +1,15 @@
+import time
+
+from app.checker import check_website
+from app.config import build_website_objs, read_json
+
+
+def run_monitor():
+    sites_data = read_json()
+    sites = build_website_objs(sites_data)
+    interval = sites_data["interval"]
+
+    while True:
+        for site in sites:
+            print(check_website(site))
+        time.sleep(interval)
