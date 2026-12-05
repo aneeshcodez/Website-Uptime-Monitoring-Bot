@@ -14,11 +14,11 @@ class Website:
             # Resetting the counter when a website successfully responds.
             self.failure_count = 0
             if self.current_status != website_status:
-                make_alert(self, website_status)
+                make_alert(f"Alert! Status changed for {self.url} from {self.current_status} to {website_status}")
             self.current_status = "UP"
 
         else:
             self.failure_count += 1
             if self.failure_count == 3:
-                make_alert(self, website_status)
+                make_alert(f"Alert! Status changed for {self.url} from {self.current_status} to {website_status}")
                 self.current_status = "DOWN"
