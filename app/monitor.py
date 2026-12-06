@@ -1,7 +1,7 @@
 import time
 
 from app.checker import check_website
-from app.config import build_website_objs, read_json
+from app.sites_loader import build_website_objs, read_json
 
 
 def run_monitor():
