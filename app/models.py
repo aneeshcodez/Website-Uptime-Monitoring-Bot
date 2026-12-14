@@ -4,10 +4,10 @@ from app.storage import save_status
 
 class Website:
 
-    def __init__(self, url):
+    def __init__(self, url,current_status="UP", failure_count=0):
         self.url = url
-        self.current_status = "UP"
-        self.failure_count = 0
+        self.current_status = current_status
+        self.failure_count = failure_count
 
     # Goal of this function : site's information gets updated, and an alert fires if the rules say so.
     def site_updation_alert(self, website_status):
