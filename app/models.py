@@ -25,3 +25,8 @@ class Website:
                 make_alert(f"Alert! Status changed for {self.url} from {self.current_status} to {website_status}")
                 save_status(self.url, website_status)
                 self.current_status = "DOWN"
+
+'''
+Before checking websites, we have to retrieve their previously saved status and failure count.
+For that we create sites Table 
+'''
