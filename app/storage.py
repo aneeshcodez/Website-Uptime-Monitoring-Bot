@@ -17,6 +17,15 @@ def setup_db():
     )
     """)
 
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS sites (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        url TEXT NOT NULL UNIQUE,
+        current_status TEXT NOT NULL DEFAULT 'UP',
+        failure_count INTEGER NOT NULL DEFAULT 0
+    )
+    """)
+
     connect.commit()
     connect.close()
 
