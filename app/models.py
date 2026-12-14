@@ -1,5 +1,6 @@
 from app.notifier import make_alert
 from app.storage import save_status
+from app.storage import update_site
 
 
 class Website:
@@ -18,6 +19,8 @@ class Website:
                 make_alert(f"Alert! Status changed for {self.url} from {self.current_status} to {website_status}")
                 save_status(self.url,website_status)
             self.current_status = "UP"
+            update_site(self.url,self.current_status,self.failure_count)
+
 
         else:
             self.failure_count += 1
@@ -25,6 +28,8 @@ class Website:
                 make_alert(f"Alert! Status changed for {self.url} from {self.current_status} to {website_status}")
                 save_status(self.url, website_status)
                 self.current_status = "DOWN"
+            update_site(self.url, self.current_status, self.failure_count)
+
 
 '''
 Before checking websites, we have to retrieve their previously saved status and failure count.

@@ -1,6 +1,7 @@
 from app.checker import check_website
 from app.sites_loader import build_website_objs, read_json
 from app.storage import setup_db
+from app.storage import get_site, add_site
 
 
 def run_monitor():
@@ -15,7 +16,13 @@ def run_monitor():
 
 def full_checking(sites):
     for site in sites:
-        print(check_website(site))
+        matching_row = get_site(site.url)
+        if matching_row:
+            site.current_status,site.failure_count = matching_row
+            print(check_website(site))
+        else:
+            add_site(site.url)
+            print(check_website(site))
 
 
 

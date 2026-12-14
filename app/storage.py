@@ -42,4 +42,50 @@ def save_status(url,status):
     connect.commit()
     connect.close()
 
+def get_site(url):
+    connect = sqlite3.connect("data/uptime.db")
+    cursor = connect.cursor()
+
+    cursor.execute("""
+        SELECT current_status, failure_count
+        FROM sites
+        WHERE url = ?
+    """, (url,))
+
+    result = cursor.fetchone()
+    connect.close()
+
+    return result
+
+def add_site(url):
+    connect = sqlite3.connect("data/uptime.db")
+    cursor = connect.cursor()
+
+    cursor.execute("""
+        INSERT INTO sites (url)
+        VALUES (?)
+    """, (url,))
+
+    connect.commit()
+    connect.close()
+
+def update_site(url, current_status, failure_count):
+    connect = sqlite3.connect("data/uptime.db")
+    cursor = connect.cursor()
+
+    cursor.execute("""
+        UPDATE sites
+        SET current_status = ?, failure_count = ?
+        WHERE url = ?
+    """, (current_status, failure_count, url))
+
+    connect.commit()
+    connect.close()
+
+'''
+When you execute the SQL query, SQLite produces matching rows
+fetchone() tells : "Give me the next one row from the query results."
+fetchone() retrieves one row and converts it into a Python tuple.
+'''
+
 
