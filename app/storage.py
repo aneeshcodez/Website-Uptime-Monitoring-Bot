@@ -18,12 +18,14 @@ def setup_db():
     """)
 
     cursor.execute("""
-    CREATE TABLE IF NOT EXISTS sites (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        url TEXT NOT NULL UNIQUE,
-        current_status TEXT NOT NULL DEFAULT 'UP',
-        failure_count INTEGER NOT NULL DEFAULT 0
-    )
+        CREATE TABLE IF NOT EXISTS sites (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            url TEXT NOT NULL,
+            email_id TEXT NOT NULL,
+            current_status TEXT NOT NULL DEFAULT 'UP',
+            failure_count INTEGER NOT NULL DEFAULT 0,
+            UNIQUE (url, email_id)
+        )
     """)
 
     connect.commit()
@@ -42,29 +44,29 @@ def save_status(url,status):
     connect.commit()
     connect.close()
 
-def get_site(url):
+def get_site(url, email_id):
     connect = sqlite3.connect("data/uptime.db")
     cursor = connect.cursor()
 
     cursor.execute("""
         SELECT current_status, failure_count
         FROM sites
-        WHERE url = ?
-    """, (url,))
+        WHERE url = ? AND email_id = ?
+    """, (url, email_id))
 
     result = cursor.fetchone()
     connect.close()
 
     return result
 
-def add_site(url):
+def add_site(url, email_id):
     connect = sqlite3.connect("data/uptime.db")
     cursor = connect.cursor()
 
     cursor.execute("""
-        INSERT INTO sites (url)
-        VALUES (?)
-    """, (url,))
+        INSERT INTO sites (url, email_id)
+        VALUES (?, ?)
+    """, (url, email_id))
 
     connect.commit()
     connect.close()

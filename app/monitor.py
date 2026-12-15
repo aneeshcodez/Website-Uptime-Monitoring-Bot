@@ -15,12 +15,12 @@ def run_monitor():
 
 def full_checking(sites):
     for site in sites:
-        matching_row = get_site(site.url)
+        matching_row = get_site(site.url,site.email_id)
         if matching_row:
             site.current_status,site.failure_count = matching_row
             print(check_website(site))
         else:
-            add_site(site.url)
+            add_site(site.url,site.email_id)
             print(check_website(site))
 
 

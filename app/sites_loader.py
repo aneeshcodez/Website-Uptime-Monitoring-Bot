@@ -22,8 +22,8 @@ def read_json():
 # Building Website objects from the JSON file
 def build_website_objs(sites_data):
     sites = []
-    for site_URL in sites_data["sites"]:
-        website_obj = Website(site_URL)
+    for site in sites_data["sites"]:
+        website_obj = Website(site["url"],site["email"])
         sites.append(website_obj)
     if sites:
         return sites

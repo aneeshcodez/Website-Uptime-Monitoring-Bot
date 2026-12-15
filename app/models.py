@@ -5,8 +5,9 @@ from app.storage import update_site
 
 class Website:
 
-    def __init__(self, url,current_status="UP", failure_count=0):
+    def __init__(self, url,email_id,current_status="UP", failure_count=0):
         self.url = url
+        self.email_id = email_id
         self.current_status = current_status
         self.failure_count = failure_count
 
