@@ -13,7 +13,6 @@ def run_monitor():
     full_checking(sites)
 
 
-
 def full_checking(sites):
     for site in sites:
         matching_row = get_site(site.url)
