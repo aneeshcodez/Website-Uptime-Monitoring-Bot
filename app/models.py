@@ -17,7 +17,8 @@ class Website:
             # Resetting the counter when a website successfully responds.
             self.failure_count = 0
             if self.current_status != website_status:
-                make_alert(f"Alert! Status changed for {self.url} from {self.current_status} to {website_status}")
+                msg_text = f"Alert! Status changed for {self.url} from {self.current_status} to {website_status}"
+                make_alert(msg_text,self.email_id)
                 save_status(self.url,website_status)
             self.current_status = "UP"
             update_site(self.url,self.current_status,self.failure_count)
@@ -26,13 +27,10 @@ class Website:
         else:
             self.failure_count += 1
             if self.failure_count == 3:
-                make_alert(f"Alert! Status changed for {self.url} from {self.current_status} to {website_status}")
+                msg_text = f"Alert! Status changed for {self.url} from {self.current_status} to {website_status}"
+                make_alert(msg_text, self.email_id)
                 save_status(self.url, website_status)
                 self.current_status = "DOWN"
             update_site(self.url, self.current_status, self.failure_count)
 
 
-'''
-Before checking websites, we have to retrieve their previously saved status and failure count.
-For that we create sites Table 
-'''
