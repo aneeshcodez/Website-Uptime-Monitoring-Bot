@@ -13,15 +13,32 @@ def run_monitor():
     full_checking(sites)
 
 
+
 def full_checking(sites):
     for site in sites:
-        matching_row = get_site(site.url,site.email_id)
+        matching_row = get_site(site.url, site.email_id)
+
         if matching_row:
-            site.current_status,site.failure_count = matching_row
+            site.current_status, site.failure_count = matching_row
             print(check_website(site))
+
         else:
-            add_site(site.url,site.email_id)
+            result = add_site(site.url, site.email_id)
+
+            if result == "limit_reached":
+                print(
+                    f"Registration rejected for {site.email_id}: "
+                    f"maximum of 3 websites reached."
+                )
+                continue
+
+            elif result == "already_exists":
+                print(f"{site.url} is already registered.")
+                continue
+
+            print(f"Registered {site.url} for {site.email_id}")
             print(check_website(site))
+
 
 
 

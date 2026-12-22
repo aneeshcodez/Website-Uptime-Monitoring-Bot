@@ -54,13 +54,48 @@ def get_site(url, email_id):
 
 
 # Register a new website
+
+MAX_SITES_PER_EMAIL = 3
+
+
 def add_site(url, email_id):
+    email_id = email_id.strip().lower()
+
     with get_connection() as connect:
         with connect.cursor() as cursor:
+
+            # Prevent simultaneous registrations for the same email
+            cursor.execute("""
+                SELECT pg_advisory_xact_lock(
+                    hashtextextended(%s, 0)
+                )
+            """, (email_id,))
+
+            # Count existing websites for this email
+            cursor.execute("""
+                SELECT COUNT(*)
+                FROM sites
+                WHERE LOWER(email_id) = %s
+            """, (email_id,))
+
+            site_count = cursor.fetchone()[0]
+
+            # Enforce the maximum limit
+            if site_count >= MAX_SITES_PER_EMAIL:
+                return "limit_reached"
+
+            # Register the website
             cursor.execute("""
                 INSERT INTO sites (url, email_id)
                 VALUES (%s, %s)
+                ON CONFLICT (url, email_id) DO NOTHING
             """, (url, email_id))
+
+            if cursor.rowcount == 0:
+                return "already_exists"
+
+            return "added"
+
 
 
 # Update website state
